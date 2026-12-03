@@ -27,12 +27,12 @@ jobs:
             artifact: windows-x64
           - os: macos-latest
             target: aarch64-apple-darwin
-            bundles: dmg
+            bundles: dmg,app
             ext: dmg
             artifact: macos-arm64
           - os: macos-15-intel
             target: x86_64-apple-darwin
-            bundles: dmg
+            bundles: dmg,app
             ext: dmg
             artifact: macos-x64
           - os: ubuntu-24.04
@@ -109,10 +109,14 @@ jobs:
           for f in "$DMG_DIR"/*.dmg; do
             [ -f "$f" ] || continue
             base=$(basename "$f" .dmg)
-            target="dist/${base}-${ARCH_LABEL}.dmg"
-            cp "$f" "$target"
-            if [ -f "$f.sig" ]; then
-              cp "$f.sig" "${target}.sig"
+            cp "$f" "dist/${base}-${ARCH_LABEL}.dmg"
+          done
+          # app bundle 产出可更新的 .app.tar.gz 与 .sig（目录名可能为 app 或 macos）
+          for APP_DIR in \
+            "desktop/src-tauri/target/$TAURI_TARGET/release/bundle/app" \
+            "desktop/src-tauri/target/$TAURI_TARGET/release/bundle/macos"; do
+            if [ -d "$APP_DIR" ]; then
+              find "$APP_DIR" -maxdepth 1 -type f -exec cp {} dist/ \; 2>/dev/null || true
             fi
           done
 

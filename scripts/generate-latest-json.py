@@ -22,8 +22,8 @@ from pathlib import Path
 
 PLATFORMS = {
     "windows-x64": ("windows-x86_64", "*.exe"),
-    "macos-arm64": ("darwin-aarch64", "*.dmg"),
-    "macos-x64": ("darwin-x86_64", "*.dmg"),
+    "macos-arm64": ("darwin-aarch64", "*.app.tar.gz"),
+    "macos-x64": ("darwin-x86_64", "*.app.tar.gz"),
     "linux-x64": ("linux-x86_64", "*.AppImage"),
 }
 
