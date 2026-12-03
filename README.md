@@ -95,9 +95,20 @@ Tauri 无法在单一操作系统上交叉产出其它平台的安装包，因�
 | --- | --- | --- |
 | Windows x64 | NSIS `.exe` | 本机 `npm run build`，或 CI artifact `windows-x64` |
 | macOS arm64 | `.dmg` | CI artifact `macos-arm64` |
+| macOS x64 | `.dmg` | CI artifact `macos-x64` |
 | Linux x64 | `.deb` + `.AppImage` | CI artifact `linux-x64` |
 
-CI 由 `.github/workflows/build-desktop.yml` 定义，推送 `v*` 标签或在 Actions 页手动触发即可。三个 job 分别运行于 Windows、macOS、Ubuntu runner，产物在对应 workflow run 页面下载。资源脚本会按平台下载对应 Node 22.23.4 发行包（win-x64 / darwin-arm64 / linux-x64），图标含 `icon.ico`、`icon.icns` 与多尺寸 PNG。
+CI 由 `.github/workflows/build-desktop.yml` 定义，推送 `v*` 标签或在 Actions 页手动触发即可。四个 job 分别运行于 Windows、macOS arm64、macOS x64、Ubuntu runner，产物在对应 workflow run 页面下载。资源脚本会按平台下载对应 Node 22.23.4 发行包（win-x64 / darwin-x64 / darwin-arm64 / linux-x64），图标含 `icon.ico`、`icon.icns` 与多尺寸 PNG。
+
+## 自动更新
+
+Tauri updater 已集成：启动时调用 `check_update` 检查 GitHub Releases 的 `latest.json`，`install_update` 下载并校验签名后安装。
+
+- **签名密钥**：公钥写入 `tauri.conf.json`，私钥只存于 GitHub Secret `TAURI_SIGNING_PRIVATE_KEY`，不入 Git。本地保留在 `desktop/.signing/`（已忽略）。
+- **manifest**：每次构建由 `scripts/generate-latest-json.py` 汇总四平台安装包与 `.sig`，生成 `latest.json` 作为 CI artifact。
+- **受控发布**：`release` job 默认关闭。只有手动触发 workflow 并勾选 `publish_release` 才创建公开 Release。这是为了避免在上游授权未明确前公开发布含上游代码的二进制。
+
+若要用自己的分发渠道，改 `tauri.conf.json` 的 `plugins.updater.endpoints`，并用同一密钥重新签名即可。
 
 前置条件：对应 OS 的 WebView2 / WebKitGTK；构建机需 Node 20+、Rust 1.77+。本机已用 Rust 1.100.1 / Node 22 实测 Windows 安装包约 67.5 MiB。
 

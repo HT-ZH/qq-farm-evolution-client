@@ -3,5 +3,5 @@
   "identifier": "default",
   "description": "Splash window capability; business UI runs on the local backend",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": ["core:default", "updater:default"]
 }
