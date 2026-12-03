@@ -47,7 +47,7 @@
 - [x] P1-Windows：路线 A 的 Tauri MVP——内嵌 Node 后端 + Vue 面板，已生成 NSIS 安装包
 - [x] P1-契约：`contracts/api-surface.md` 提取 183 个 HTTP 端点与 16 个 Socket.IO 事件
 - [x] P1-B 原型：`bridge/` 已能启动 Rust 引擎并通过 loopback 提供面板、登录、账号/状态/好友/日志接口
-- [~] P1-macOS / Linux：构建配置就绪，CI 工作流 `build-desktop.yml` 在 macOS / Ubuntu runner 上产出 DMG 与 deb/AppImage（需查看 Actions 产物）
+- [x] P1-macOS / Linux：CI 三平台全部构建成功，产出 macOS DMG、Linux deb + AppImage（见 `installers/`，未提交 Git）
 - [ ] P2 业务增量移植（登录稳定性 → 通信预算 → 好友牧场 → 以薯换福 → 售卖细分）
 - [ ] P3 配置/数据可携带与脱敏导出
 - [ ] P4 多平台发版与自动更新

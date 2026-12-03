@@ -29,7 +29,7 @@
 2. [x] 路线 A 验证：Tauri 壳 + Node sidecar 启动 evolution `core`，管理面板只监听 `127.0.0.1` 的随机空闲端口；已验证 `/api/health` 返回 200、面板首页可访问、退出时回收子进程、数据落在 OS 应用数据目录。
 3. [x] 路线 B 契约：从 `vendor/evolution/core/src` 提取 HTTP 路由与 Socket.IO 事件清单，形成 `contracts/api-surface.md`；`contracts/BRIDGE_MAPPING.md` 已把 183 个端点标注为 covered/adapter/missing/web_only。
 4. [x] 路线 B 原型：`bridge/` 用 axum + socketioxide 暴露 loopback 面板服务，复用 `AppContext` 与 `AppEvent::to_realtime()`；已验证健康、登录、面板、Socket.IO 握手与账号/日志读取。
-5. [~] macOS / Linux 打包：`.github/workflows/build-desktop.yml` 用 matrix 在对应 runner 上构建 DMG（macOS arm64）与 deb + AppImage（Linux x64）。Tauri 不支持跨 OS 产出安装包，因此本机只回归 Windows，另两个平台由 CI 产出。资源脚本按平台下载 Node 发行包， macOS 图标为 `icon.icns`。
+5. [x] macOS / Linux 打包：`.github/workflows/build-desktop.yml` 用 matrix 在对应 runner 上构建 DMG（macOS arm64）与 deb + AppImage（Linux x64）；2026-12-04 首次触发三平台全部成功。Tauri 不支持跨 OS 产出安装包，因此本机只回归 Windows，另两个平台由 CI 产出。资源脚本按平台下载 Node 发行包，macOS 图标为 `icon.icns`。
 6. [x] 数据目录约定：统一用 `FARM_DATA_DIR`；首启自动生成 `farm_admin` 随机强密码并写入应用数据目录，导出/导入脱敏留到 P3。
 
 已产出：`desktop/src-tauri/target/release/bundle/nsis/QQ Farm Evolution Client_0.1.0_x64-setup.exe`（67.5 MiB，未提交到 Git）。

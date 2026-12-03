@@ -17,6 +17,9 @@ dist/
 desktop/src-tauri/resources/
 desktop/src-tauri/resources-*/
 
+# 安装包产物包含上游代码，不纳入 Git
+installers/
+
 # 编辑器与系统文件
 .DS_Store
 Thumbs.db
