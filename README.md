@@ -87,7 +87,19 @@ npm run build
 
 构建脚本会：复制锁定的上游源码 → 将管理面板监听改为 `127.0.0.1` → 构建 Vue 面板并裁剪开发依赖 → 下载 Node 22.23.4 → 生成扁平化生产依赖 → 交给 Tauri 打包。应用启动时会随机选一个空闲回环端口，数据写在 OS 应用数据目录，退出时结束 Node 子进程。
 
-前置条件：Windows 10/11 x64、WebView2；构建机需 Node 20+、Rust 1.77+。本机已用 Rust 1.100.1 / Node 22 实测通过，安装包约 67.5 MiB。
+### 全平台安装包
+
+Tauri 无法在单一操作系统上交叉产出其它平台的安装包，因此 Windows 在本机构建，macOS / Linux 交给 GitHub Actions：
+
+| 平台 | 产物 | 构建方式 |
+| --- | --- | --- |
+| Windows x64 | NSIS `.exe` | 本机 `npm run build`，或 CI artifact `windows-x64` |
+| macOS arm64 | `.dmg` | CI artifact `macos-arm64` |
+| Linux x64 | `.deb` + `.AppImage` | CI artifact `linux-x64` |
+
+CI 由 `.github/workflows/build-desktop.yml` 定义，推送 `v*` 标签或在 Actions 页手动触发即可。三个 job 分别运行于 Windows、macOS、Ubuntu runner，产物在对应 workflow run 页面下载。资源脚本会按平台下载对应 Node 22.23.4 发行包（win-x64 / darwin-arm64 / linux-x64），图标含 `icon.ico`、`icon.icns` 与多尺寸 PNG。
+
+前置条件：对应 OS 的 WebView2 / WebKitGTK；构建机需 Node 20+、Rust 1.77+。本机已用 Rust 1.100.1 / Node 22 实测 Windows 安装包约 67.5 MiB。
 
 > 注意：安装包运行时包含上游 evolution 的代码。当前上游许可证不明确，**公开分发 Release 前需先取得授权**；个人本地使用请自行评估风险。
 
