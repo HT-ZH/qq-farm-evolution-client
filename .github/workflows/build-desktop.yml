@@ -109,9 +109,10 @@ jobs:
           for f in "$DMG_DIR"/*.dmg; do
             [ -f "$f" ] || continue
             base=$(basename "$f" .dmg)
-            cp "$f" "dist/${base}-${ARCH_LABEL}.dmg"
+            target="dist/${base}-${ARCH_LABEL}.dmg"
+            cp "$f" "$target"
             if [ -f "$f.sig" ]; then
-              cp "$f.sig" "dist/${base}-${ARCH_LABEL}.dmg.sig"
+              cp "$f.sig" "${target}.sig"
             fi
           done
 
