@@ -1,0 +1,56 @@
+name: Upstream watch
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      PYTHON: python3
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check upstream drift
+        id: check
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          bash scripts/sync-check.sh | tee sync-report.txt
+
+      - name: Open or update issue
+        if: steps.check.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = fs.readFileSync('sync-report.txt', 'utf8');
+            const title = '上游版本已前进，请复核移植清单';
+            const body = [
+              '巡检发现上游版本与本项目锚点不一致。',
+              '',
+              '```text',
+              report.trim(),
+              '```',
+              '',
+              '请复核 docs/FEATURE_GAP.md 与 docs/PORTING_PLAN.md，确认后更新 config/upstreams.json 的锚点。'
+            ].join('\n');
+            const { owner, repo } = context.repo;
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner, repo, state: 'open'
+            });
+            const existing = issues.find(issue => issue.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: existing.number, body
+              });
+            } else {
+              await github.rest.issues.create({ owner, repo, title, body });
+            }

@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-03T17:19:00+08:00",
+  "baseline": "qq-farm-evolution",
+  "substrate": "qq-farm-rust",
+  "repositories": [
+    {
+      "id": "business-baseline",
+      "name": "Xb-Fishing/qq-farm-evolution",
+      "role": "业务功能、协议与配置的事实源",
+      "pinned_commit": "6ed8b1dbfa1319df02efc34c0bad49c102e49311",
+      "pinned_commit_date": "2026-12-02",
+      "pinned_version": "2.3.48",
+      "url": "https://github.com/Xb-Fishing/qq-farm-evolution"
+    },
+    {
+      "id": "client-substrate",
+      "name": "it00021hot/qq-farm-rust",
+      "role": "桌面客户端底座：Tauri/GPUI、打包、自动更新",
+      "pinned_commit": "f41d70a8496213334762cff788e3d9427f1cb1be",
+      "pinned_commit_date": "2026-10-26",
+      "pinned_version": "0.3.13",
+      "url": "https://github.com/it00021hot/qq-farm-rust"
+    }
+  ]
+}
