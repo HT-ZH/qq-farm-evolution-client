@@ -37,16 +37,31 @@ def make_ico(png: bytes, size: int) -> bytes:
     return header + entry + png
 
 
+def make_icns(pngs: dict[int, bytes]) -> bytes:
+    """生成 ICNS：使用 PNG 编码的图标条目（ic07/ic08/ic09）。"""
+    types = {32: b"icp4", 128: b"ic07", 256: b"ic08", 512: b"ic09"}
+    entries = b"".join(
+        types[size] + struct.pack(">I", 8 + len(pngs[size])) + pngs[size]
+        for size in sorted(pngs)
+    )
+    return b"icns" + struct.pack(">I", 8 + len(entries)) + entries
+
+
 def main() -> None:
     os.makedirs(OUT, exist_ok=True)
-    for size, name in [(32, "32x32.png"), (128, "128x128.png"), (256, "128x128@2x.png")]:
+    pngs: dict[int, bytes] = {}
+    for size, name in [(32, "32x32.png"), (128, "128x128.png"), (256, "128x128@2x.png"), (512, "512x512.png")]:
         png = make_png(size)
+        pngs[size] = png
         with open(os.path.join(OUT, name), "wb") as fh:
             fh.write(png)
         if size == 256:
             with open(os.path.join(OUT, "icon.ico"), "wb") as fh:
                 fh.write(make_ico(png, size))
         print("generated", name)
+    with open(os.path.join(OUT, "icon.icns"), "wb") as fh:
+        fh.write(make_icns({32: pngs[32], 128: pngs[128], 256: pngs[256], 512: pngs[512]}))
+    print("generated icon.icns")
 
 
 if __name__ == "__main__":

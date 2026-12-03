@@ -38,9 +38,25 @@ const RES_NAME = process.env.TAURI_RESOURCE_DIR || 'resources-v3';
 const RES = path.join(DESKTOP, 'src-tauri', RES_NAME);
 process.env.CI = 'true';
 const NODE_VERSION = '22.23.4';
-const NODE_ZIP = `node-v${NODE_VERSION}-win-x64.zip`;
+
+function nodeTarget() {
+  const arch = process.arch === 'arm64' ? 'arm64' : 'x64';
+  if (process.platform === 'win32') {
+    return { os: 'win', arch: 'x64', ext: 'zip', exe: 'node.exe' };
+  }
+  if (process.platform === 'darwin') {
+    return { os: 'darwin', arch, ext: 'tar.gz', exe: 'bin/node' };
+  }
+  if (process.platform === 'linux') {
+    return { os: 'linux', arch: 'x64', ext: 'tar.xz', exe: 'bin/node' };
+  }
+  throw new Error(`暂不支持的平台：${process.platform}`);
+}
+
+const NODE_TARGET = nodeTarget();
+const NODE_DIR_NAME = `node-v${NODE_VERSION}-${NODE_TARGET.os}-${NODE_TARGET.arch}`;
+const NODE_ZIP = `${NODE_DIR_NAME}.${NODE_TARGET.ext}`;
 const NODE_URL = `https://nodejs.org/dist/v${NODE_VERSION}/${NODE_ZIP}`;
-const NODE_DIR_NAME = `node-v${NODE_VERSION}-win-x64`;
 const PM = process.platform === 'win32' ? 'corepack.cmd' : 'corepack';
 
 function run(cmd, args, cwd, useShell = process.platform === 'win32') {
@@ -125,7 +141,7 @@ async function prepareNode() {
   const cache = path.join(REPO, '.tmp');
   const zipPath = path.join(cache, NODE_ZIP);
   const nodeDir = path.join(cache, 'node-dist');
-  const nodeExe = path.join(nodeDir, NODE_DIR_NAME, process.platform === 'win32' ? 'node.exe' : 'bin/node');
+  const nodeExe = path.join(nodeDir, NODE_DIR_NAME, NODE_TARGET.exe);
 
   if (!fs.existsSync(zipPath)) {
     console.log(`\n> 下载 Node ${NODE_VERSION}: ${NODE_URL}`);
@@ -177,7 +193,9 @@ function collectResources(nodeExe) {
   }
 
   fs.mkdirSync(path.join(RES, 'node'), { recursive: true });
-  fs.copyFileSync(nodeExe, path.join(RES, 'node', path.basename(nodeExe)));
+  const nodeDest = path.join(RES, 'node', path.basename(nodeExe));
+  fs.copyFileSync(nodeExe, nodeDest);
+  if (process.platform !== 'win32') fs.chmodSync(nodeDest, 0o755);
 
   // 只打包 core 源码 + 扁平化生产依赖 + 已构建前端，避免 pnpm 深层哈希路径
   const coreSrc = path.join(TMP, 'evolution', 'core');
