@@ -1,3 +1,6 @@
 [submodule "vendor/evolution"]
 	path = vendor/evolution
 	url = https://github.com/Xb-Fishing/qq-farm-evolution.git
+[submodule "vendor/rust"]
+	path = vendor/rust
+	url = https://github.com/it00021hot/qq-farm-rust.git

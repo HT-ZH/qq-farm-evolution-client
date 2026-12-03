@@ -1,0 +1,1794 @@
+{
+  "baseline_commit": "6ed8b1dbfa1319df02efc34c0bad49c102e49311",
+  "http_endpoints": [
+    {
+      "method": "GET",
+      "path": "*",
+      "raw_path": "*",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin.js",
+      "line": 208
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "raw_path": "/",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin.js",
+      "line": 154
+    },
+    {
+      "method": "GET",
+      "path": "/api/account-logs",
+      "raw_path": "/api/account-logs",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-account-routes.js",
+      "line": 610
+    },
+    {
+      "method": "POST",
+      "path": "/api/account/remark",
+      "raw_path": "/api/account/remark",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-account-routes.js",
+      "line": 224
+    },
+    {
+      "method": "GET",
+      "path": "/api/accounts",
+      "raw_path": "/api/accounts",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-account-routes.js",
+      "line": 152
+    },
+    {
+      "method": "POST",
+      "path": "/api/accounts",
+      "raw_path": "/api/accounts",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-account-routes.js",
+      "line": 255
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/accounts/:id",
+      "raw_path": "/api/accounts/:id",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-account-routes.js",
+      "line": 584
+    },
+    {
+      "method": "POST",
+      "path": "/api/accounts/:id/hold-offline",
+      "raw_path": "/api/accounts/:id/hold-offline",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-account-runtime-routes.js",
+      "line": 88
+    },
+    {
+      "method": "POST",
+      "path": "/api/accounts/:id/relogin",
+      "raw_path": "/api/accounts/:id/relogin",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-account-runtime-routes.js",
+      "line": 9
+    },
+    {
+      "method": "POST",
+      "path": "/api/accounts/:id/restart",
+      "raw_path": "/api/accounts/:id/restart",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-account-runtime-routes.js",
+      "line": 106
+    },
+    {
+      "method": "POST",
+      "path": "/api/accounts/:id/start",
+      "raw_path": "/api/accounts/:id/start",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-account-runtime-routes.js",
+      "line": 52
+    },
+    {
+      "method": "POST",
+      "path": "/api/accounts/:id/stop",
+      "raw_path": "/api/accounts/:id/stop",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-account-runtime-routes.js",
+      "line": 70
+    },
+    {
+      "method": "POST",
+      "path": "/api/accounts/refresh-wx-codes",
+      "raw_path": "/api/accounts/refresh-wx-codes",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-account-routes.js",
+      "line": 160
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity/:param",
+      "raw_path": "/api/activity/${kind}",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-game-update-routes.js",
+      "line": 11
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity/bear",
+      "raw_path": "/api/activity/bear",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-bear-activity-routes.js",
+      "line": 22
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity/emails",
+      "raw_path": "/api/activity/emails",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-game-update-routes.js",
+      "line": 43
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity/game-update-catalog",
+      "raw_path": "/api/activity/game-update-catalog",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-game-update-routes.js",
+      "line": 67
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity/game-update-evidence",
+      "raw_path": "/api/activity/game-update-evidence",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-game-update-routes.js",
+      "line": 55
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity/muge",
+      "raw_path": "/api/activity/muge",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-muge-activity-routes.js",
+      "line": 20
+    },
+    {
+      "method": "POST",
+      "path": "/api/activity/muge/operate",
+      "raw_path": "/api/activity/muge/operate",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-muge-activity-routes.js",
+      "line": 49
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity/official-announcements",
+      "raw_path": "/api/activity/official-announcements",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-official-announcement-routes.js",
+      "line": 4
+    },
+    {
+      "method": "POST",
+      "path": "/api/activity/pet-diary/operate",
+      "raw_path": "/api/activity/pet-diary/operate",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-pet-diary-operate-routes.js",
+      "line": 37
+    },
+    {
+      "method": "POST",
+      "path": "/api/activity/season-wish/operate",
+      "raw_path": "/api/activity/season-wish/operate",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-season-wish-operate-routes.js",
+      "line": 36
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity/sweet-potato",
+      "raw_path": "/api/activity/sweet-potato",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-activity-routes.js",
+      "line": 14
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity/sweet-potato/trade/:action",
+      "raw_path": "/api/activity/sweet-potato/trade/:action",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-sweet-potato-trade-routes.js",
+      "line": 41
+    },
+    {
+      "method": "POST",
+      "path": "/api/activity/sweet-potato/trade/:action",
+      "raw_path": "/api/activity/sweet-potato/trade/:action",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-sweet-potato-trade-routes.js",
+      "line": 42
+    },
+    {
+      "method": "POST",
+      "path": "/api/activity/update/scan",
+      "raw_path": "/api/activity/update/scan",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-activity-update-routes.js",
+      "line": 205
+    },
+    {
+      "method": "GET",
+      "path": "/api/activity/update/status",
+      "raw_path": "/api/activity/update/status",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-activity-update-routes.js",
+      "line": 197
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/announcement",
+      "raw_path": "/api/admin/announcement",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-system-routes.js",
+      "line": 147
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/capture-config",
+      "raw_path": "/api/admin/capture-config",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-capture-routes.js",
+      "line": 498
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/capture-config",
+      "raw_path": "/api/admin/capture-config",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-capture-routes.js",
+      "line": 534
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/capture-config/test",
+      "raw_path": "/api/admin/capture-config/test",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-capture-routes.js",
+      "line": 517
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/login-links",
+      "raw_path": "/api/admin/login-links",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-system-routes.js",
+      "line": 197
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/login-links",
+      "raw_path": "/api/admin/login-links",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-system-routes.js",
+      "line": 242
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/login-links/reset",
+      "raw_path": "/api/admin/login-links/reset",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-system-routes.js",
+      "line": 293
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/login-logo",
+      "raw_path": "/api/admin/login-logo",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-system-routes.js",
+      "line": 210
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/admin/login-logs",
+      "raw_path": "/api/admin/login-logs",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-login-log-routes.js",
+      "line": 19
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/login-logs",
+      "raw_path": "/api/admin/login-logs",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-login-log-routes.js",
+      "line": 9
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/system-config",
+      "raw_path": "/api/admin/system-config",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-system-routes.js",
+      "line": 169
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/system-config",
+      "raw_path": "/api/admin/system-config",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-system-routes.js",
+      "line": 314
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/system-config/reset",
+      "raw_path": "/api/admin/system-config/reset",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-system-routes.js",
+      "line": 350
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/wx-config",
+      "raw_path": "/api/admin/wx-config",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-system-routes.js",
+      "line": 377
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/wx-config",
+      "raw_path": "/api/admin/wx-config",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-system-routes.js",
+      "line": 390
+    },
+    {
+      "method": "GET",
+      "path": "/api/analytics",
+      "raw_path": "/api/analytics",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-analytics-routes.js",
+      "line": 4
+    },
+    {
+      "method": "GET",
+      "path": "/api/announcement",
+      "raw_path": "/api/announcement",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-system-routes.js",
+      "line": 124
+    },
+    {
+      "method": "POST",
+      "path": "/api/announcement/read",
+      "raw_path": "/api/announcement/read",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-system-routes.js",
+      "line": 136
+    },
+    {
+      "method": "GET",
+      "path": "/api/anti-resale-config",
+      "raw_path": "/api/anti-resale-config",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-public-info-routes.js",
+      "line": 54
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/status",
+      "raw_path": "/api/auth/status",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/mengka-nt-bridge.js",
+      "line": 16
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/validate",
+      "raw_path": "/api/auth/validate",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-public-info-routes.js",
+      "line": 79
+    },
+    {
+      "method": "POST",
+      "path": "/api/automation",
+      "raw_path": "/api/automation",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-farm-resource-routes.js",
+      "line": 63
+    },
+    {
+      "method": "GET",
+      "path": "/api/bag",
+      "raw_path": "/api/bag",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-bag-routes.js",
+      "line": 143
+    },
+    {
+      "method": "GET",
+      "path": "/api/bag/seeds",
+      "raw_path": "/api/bag/seeds",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-bag-routes.js",
+      "line": 225
+    },
+    {
+      "method": "POST",
+      "path": "/api/bag/sell",
+      "raw_path": "/api/bag/sell",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-bag-routes.js",
+      "line": 207
+    },
+    {
+      "method": "POST",
+      "path": "/api/bag/use",
+      "raw_path": "/api/bag/use",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-bag-routes.js",
+      "line": 157
+    },
+    {
+      "method": "POST",
+      "path": "/api/breaker/clear",
+      "raw_path": "/api/breaker/clear",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-bag-routes.js",
+      "line": 299
+    },
+    {
+      "method": "GET",
+      "path": "/api/capture/config",
+      "raw_path": "/api/capture/config",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-capture-routes.js",
+      "line": 568
+    },
+    {
+      "method": "POST",
+      "path": "/api/capture/sessions",
+      "raw_path": "/api/capture/sessions",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-capture-routes.js",
+      "line": 579
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/capture/sessions/:flowId",
+      "raw_path": "/api/capture/sessions/:flowId",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-capture-routes.js",
+      "line": 834
+    },
+    {
+      "method": "GET",
+      "path": "/api/capture/sessions/:flowId",
+      "raw_path": "/api/capture/sessions/:flowId",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-capture-routes.js",
+      "line": 659
+    },
+    {
+      "method": "POST",
+      "path": "/api/capture/sessions/:flowId/complete",
+      "raw_path": "/api/capture/sessions/:flowId/complete",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-capture-routes.js",
+      "line": 702
+    },
+    {
+      "method": "GET",
+      "path": "/api/career",
+      "raw_path": "/api/career",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-career-routes.js",
+      "line": 8
+    },
+    {
+      "method": "GET",
+      "path": "/api/changelog",
+      "raw_path": "/api/changelog",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-public-info-routes.js",
+      "line": 65
+    },
+    {
+      "method": "GET",
+      "path": "/api/daily-events",
+      "raw_path": "/api/daily-events",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-bag-routes.js",
+      "line": 239
+    },
+    {
+      "method": "GET",
+      "path": "/api/daily-events/download",
+      "raw_path": "/api/daily-events/download",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-bag-routes.js",
+      "line": 253
+    },
+    {
+      "method": "GET",
+      "path": "/api/daily-events/steal-download",
+      "raw_path": "/api/daily-events/steal-download",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-bag-routes.js",
+      "line": 273
+    },
+    {
+      "method": "GET",
+      "path": "/api/daily-gifts",
+      "raw_path": "/api/daily-gifts",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-bag-routes.js",
+      "line": 313
+    },
+    {
+      "method": "GET",
+      "path": "/api/debug/item-config",
+      "raw_path": "/api/debug/item-config",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-shop-debug-routes.js",
+      "line": 6
+    },
+    {
+      "method": "POST",
+      "path": "/api/diagnostics/feedback",
+      "raw_path": "/api/diagnostics/feedback",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-feedback-routes.js",
+      "line": 75
+    },
+    {
+      "method": "POST",
+      "path": "/api/dog/feed",
+      "raw_path": "/api/dog/feed",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-game-update-routes.js",
+      "line": 32
+    },
+    {
+      "method": "GET",
+      "path": "/api/dog/skill-gifts",
+      "raw_path": "/api/dog/skill-gifts",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-farm-resource-routes.js",
+      "line": 133
+    },
+    {
+      "method": "POST",
+      "path": "/api/dog/skill-gifts/claim",
+      "raw_path": "/api/dog/skill-gifts/claim",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-farm-resource-routes.js",
+      "line": 143
+    },
+    {
+      "method": "POST",
+      "path": "/api/farm/operate",
+      "raw_path": "/api/farm/operate",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-farm-operation-routes.js",
+      "line": 38
+    },
+    {
+      "method": "POST",
+      "path": "/api/fertilizer/buy",
+      "raw_path": "/api/fertilizer/buy",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-farm-resource-routes.js",
+      "line": 86
+    },
+    {
+      "method": "POST",
+      "path": "/api/fertilizer/check-and-buy",
+      "raw_path": "/api/fertilizer/check-and-buy",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-farm-resource-routes.js",
+      "line": 102
+    },
+    {
+      "method": "GET",
+      "path": "/api/friend-auto-bad",
+      "raw_path": "/api/friend-auto-bad",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 379
+    },
+    {
+      "method": "POST",
+      "path": "/api/friend-auto-bad/toggle",
+      "raw_path": "/api/friend-auto-bad/toggle",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 393
+    },
+    {
+      "method": "GET",
+      "path": "/api/friend-blacklist",
+      "raw_path": "/api/friend-blacklist",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 274
+    },
+    {
+      "method": "POST",
+      "path": "/api/friend-blacklist/toggle",
+      "raw_path": "/api/friend-blacklist/toggle",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 288
+    },
+    {
+      "method": "GET",
+      "path": "/api/friend-known-gids",
+      "raw_path": "/api/friend-known-gids",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 425
+    },
+    {
+      "method": "POST",
+      "path": "/api/friend-known-gids",
+      "raw_path": "/api/friend-known-gids",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 436
+    },
+    {
+      "method": "POST",
+      "path": "/api/friend-known-gids/batch-add",
+      "raw_path": "/api/friend-known-gids/batch-add",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 478
+    },
+    {
+      "method": "POST",
+      "path": "/api/friend-known-gids/batch-remove",
+      "raw_path": "/api/friend-known-gids/batch-remove",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 520
+    },
+    {
+      "method": "POST",
+      "path": "/api/friend-known-gids/remove",
+      "raw_path": "/api/friend-known-gids/remove",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 452
+    },
+    {
+      "method": "GET",
+      "path": "/api/friend-watchlist",
+      "raw_path": "/api/friend-watchlist",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 317
+    },
+    {
+      "method": "POST",
+      "path": "/api/friend-watchlist/remove",
+      "raw_path": "/api/friend-watchlist/remove",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 363
+    },
+    {
+      "method": "POST",
+      "path": "/api/friend-watchlist/resume",
+      "raw_path": "/api/friend-watchlist/resume",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 345
+    },
+    {
+      "method": "POST",
+      "path": "/api/friend-watchlist/toggle",
+      "raw_path": "/api/friend-watchlist/toggle",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 325
+    },
+    {
+      "method": "POST",
+      "path": "/api/friend/:gid/delete",
+      "raw_path": "/api/friend/:gid/delete",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 257
+    },
+    {
+      "method": "GET",
+      "path": "/api/friend/:gid/dog",
+      "raw_path": "/api/friend/:gid/dog",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 245
+    },
+    {
+      "method": "GET",
+      "path": "/api/friend/:gid/lands",
+      "raw_path": "/api/friend/:gid/lands",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 217
+    },
+    {
+      "method": "POST",
+      "path": "/api/friend/:gid/op",
+      "raw_path": "/api/friend/:gid/op",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 232
+    },
+    {
+      "method": "GET",
+      "path": "/api/friends",
+      "raw_path": "/api/friends",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 140
+    },
+    {
+      "method": "POST",
+      "path": "/api/friends/clear-cache",
+      "raw_path": "/api/friends/clear-cache",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 156
+    },
+    {
+      "method": "POST",
+      "path": "/api/friends/fetch-dog-info",
+      "raw_path": "/api/friends/fetch-dog-info",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 188
+    },
+    {
+      "method": "GET",
+      "path": "/api/friends/summary-drift-probe",
+      "raw_path": "/api/friends/summary-drift-probe",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 170
+    },
+    {
+      "method": "GET",
+      "path": "/api/game-version",
+      "raw_path": "/api/game-version",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-public-info-routes.js",
+      "line": 39
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "raw_path": "/api/health",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin.js",
+      "line": 178
+    },
+    {
+      "method": "GET",
+      "path": "/api/illustrated",
+      "raw_path": "/api/illustrated",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-illustrated-routes.js",
+      "line": 55
+    },
+    {
+      "method": "POST",
+      "path": "/api/illustrated/buy",
+      "raw_path": "/api/illustrated/buy",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-illustrated-purchase-routes.js",
+      "line": 48
+    },
+    {
+      "method": "POST",
+      "path": "/api/illustrated/buy-all",
+      "raw_path": "/api/illustrated/buy-all",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-illustrated-purchase-routes.js",
+      "line": 81
+    },
+    {
+      "method": "GET",
+      "path": "/api/interact-records",
+      "raw_path": "/api/interact-records",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-friend-routes.js",
+      "line": 203
+    },
+    {
+      "method": "POST",
+      "path": "/api/land/fertilize",
+      "raw_path": "/api/land/fertilize",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-farm-operation-routes.js",
+      "line": 57
+    },
+    {
+      "method": "POST",
+      "path": "/api/land/remove",
+      "raw_path": "/api/land/remove",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-farm-operation-routes.js",
+      "line": 82
+    },
+    {
+      "method": "POST",
+      "path": "/api/land/remove-all",
+      "raw_path": "/api/land/remove-all",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-farm-operation-routes.js",
+      "line": 102
+    },
+    {
+      "method": "GET",
+      "path": "/api/lands",
+      "raw_path": "/api/lands",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-farm-resource-routes.js",
+      "line": 119
+    },
+    {
+      "method": "POST",
+      "path": "/api/login",
+      "raw_path": "/api/login",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-auth-routes.js",
+      "line": 33
+    },
+    {
+      "method": "POST",
+      "path": "/api/logout",
+      "raw_path": "/api/logout",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin.js",
+      "line": 170
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/logs",
+      "raw_path": "/api/logs",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-account-routes.js",
+      "line": 663
+    },
+    {
+      "method": "GET",
+      "path": "/api/logs",
+      "raw_path": "/api/logs",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-account-routes.js",
+      "line": 631
+    },
+    {
+      "method": "GET",
+      "path": "/api/ping",
+      "raw_path": "/api/ping",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-public-info-routes.js",
+      "line": 32
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/plant-blacklist",
+      "raw_path": "/api/plant-blacklist",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-plant-blacklist-routes.js",
+      "line": 131
+    },
+    {
+      "method": "GET",
+      "path": "/api/plant-blacklist",
+      "raw_path": "/api/plant-blacklist",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-plant-blacklist-routes.js",
+      "line": 37
+    },
+    {
+      "method": "POST",
+      "path": "/api/plant-blacklist",
+      "raw_path": "/api/plant-blacklist",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-plant-blacklist-routes.js",
+      "line": 48
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/plant-blacklist/:seedId",
+      "raw_path": "/api/plant-blacklist/:seedId",
+      "dynamic": true,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-plant-blacklist-routes.js",
+      "line": 73
+    },
+    {
+      "method": "POST",
+      "path": "/api/plant-blacklist/batch",
+      "raw_path": "/api/plant-blacklist/batch",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-plant-blacklist-routes.js",
+      "line": 98
+    },
+    {
+      "method": "POST",
+      "path": "/api/proxy",
+      "raw_path": "/api/proxy",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-proxy-routes.js",
+      "line": 39
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/capture-certificate/:flowId/:token",
+      "raw_path": "/api/public/capture-certificate/:flowId/:token",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-capture-routes.js",
+      "line": 670
+    },
+    {
+      "method": "GET",
+      "path": "/api/public/login-links",
+      "raw_path": "/api/public/login-links",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-system-routes.js",
+      "line": 189
+    },
+    {
+      "method": "POST",
+      "path": "/api/qq-login/:param",
+      "raw_path": "/api/qq-login/${action}",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-qq-login-routes.js",
+      "line": 17
+    },
+    {
+      "method": "GET",
+      "path": "/api/qq-login/config",
+      "raw_path": "/api/qq-login/config",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-qq-login-routes.js",
+      "line": 13
+    },
+    {
+      "method": "POST",
+      "path": "/api/qr/check",
+      "raw_path": "/api/qr/check",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-qr-login-routes.js",
+      "line": 52
+    },
+    {
+      "method": "POST",
+      "path": "/api/qr/create",
+      "raw_path": "/api/qr/create",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-qr-login-routes.js",
+      "line": 47
+    },
+    {
+      "method": "POST",
+      "path": "/api/ranch/acknowledge",
+      "raw_path": "/api/ranch/acknowledge",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-ranch-routes.js",
+      "line": 180
+    },
+    {
+      "method": "GET",
+      "path": "/api/ranch/automation",
+      "raw_path": "/api/ranch/automation",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-ranch-routes.js",
+      "line": 34
+    },
+    {
+      "method": "POST",
+      "path": "/api/ranch/automation",
+      "raw_path": "/api/ranch/automation",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-ranch-routes.js",
+      "line": 39
+    },
+    {
+      "method": "POST",
+      "path": "/api/ranch/cancel",
+      "raw_path": "/api/ranch/cancel",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-ranch-routes.js",
+      "line": 167
+    },
+    {
+      "method": "GET",
+      "path": "/api/ranch/clean-operation",
+      "raw_path": "/api/ranch/clean-operation",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-ranch-routes.js",
+      "line": 78
+    },
+    {
+      "method": "GET",
+      "path": "/api/ranch/friend",
+      "raw_path": "/api/ranch/friend",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-ranch-routes.js",
+      "line": 44
+    },
+    {
+      "method": "POST",
+      "path": "/api/ranch/friend-panel/open",
+      "raw_path": "/api/ranch/friend-panel/open",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-ranch-routes.js",
+      "line": 63
+    },
+    {
+      "method": "POST",
+      "path": "/api/ranch/operate",
+      "raw_path": "/api/ranch/operate",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-ranch-routes.js",
+      "line": 143
+    },
+    {
+      "method": "POST",
+      "path": "/api/ranch/prepare",
+      "raw_path": "/api/ranch/prepare",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-ranch-routes.js",
+      "line": 135
+    },
+    {
+      "method": "POST",
+      "path": "/api/ranch/reconcile-feed",
+      "raw_path": "/api/ranch/reconcile-feed",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-ranch-routes.js",
+      "line": 159
+    },
+    {
+      "method": "GET",
+      "path": "/api/ranch/state",
+      "raw_path": "/api/ranch/state",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-ranch-routes.js",
+      "line": 92
+    },
+    {
+      "method": "GET",
+      "path": "/api/scheduler",
+      "raw_path": "/api/scheduler",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-public-info-routes.js",
+      "line": 83
+    },
+    {
+      "method": "GET",
+      "path": "/api/seeds",
+      "raw_path": "/api/seeds",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-seed-shop-routes.js",
+      "line": 37
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings",
+      "raw_path": "/api/settings",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-settings-routes.js",
+      "line": 380
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/auto-code-refresh",
+      "raw_path": "/api/settings/auto-code-refresh",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-settings-routes.js",
+      "line": 292
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/auto-code-refresh/run",
+      "raw_path": "/api/settings/auto-code-refresh/run",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-settings-routes.js",
+      "line": 307
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/default",
+      "raw_path": "/api/settings/default",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-settings-routes.js",
+      "line": 396
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings/default-plan",
+      "raw_path": "/api/settings/default-plan",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-settings-routes.js",
+      "line": 169
+    },
+    {
+      "method": "PUT",
+      "path": "/api/settings/default-plan",
+      "raw_path": "/api/settings/default-plan",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-settings-routes.js",
+      "line": 182
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/default-plan/apply",
+      "raw_path": "/api/settings/default-plan/apply",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-settings-routes.js",
+      "line": 222
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/default-plan/import",
+      "raw_path": "/api/settings/default-plan/import",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-settings-routes.js",
+      "line": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/default-plan/reset",
+      "raw_path": "/api/settings/default-plan/reset",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-settings-routes.js",
+      "line": 247
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/offline-reminder",
+      "raw_path": "/api/settings/offline-reminder",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-settings-routes.js",
+      "line": 322
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/offline-reminder/test",
+      "raw_path": "/api/settings/offline-reminder/test",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-settings-routes.js",
+      "line": 353
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/save",
+      "raw_path": "/api/settings/save",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-settings-routes.js",
+      "line": 267
+    },
+    {
+      "method": "POST",
+      "path": "/api/settings/theme",
+      "raw_path": "/api/settings/theme",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-settings-routes.js",
+      "line": 282
+    },
+    {
+      "method": "POST",
+      "path": "/api/shop/buy",
+      "raw_path": "/api/shop/buy",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-shop-purchase-routes.js",
+      "line": 38
+    },
+    {
+      "method": "GET",
+      "path": "/api/shop/decoration",
+      "raw_path": "/api/shop/decoration",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-decoration-shop-routes.js",
+      "line": 51
+    },
+    {
+      "method": "GET",
+      "path": "/api/shop/mall",
+      "raw_path": "/api/shop/mall",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-mall-routes.js",
+      "line": 123
+    },
+    {
+      "method": "POST",
+      "path": "/api/shop/mall/buy",
+      "raw_path": "/api/shop/mall/buy",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-mall-routes.js",
+      "line": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/shop/mall/monthcard",
+      "raw_path": "/api/shop/mall/monthcard",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-mall-routes.js",
+      "line": 183
+    },
+    {
+      "method": "GET",
+      "path": "/api/shop/mall/recharge",
+      "raw_path": "/api/shop/mall/recharge",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-mall-routes.js",
+      "line": 171
+    },
+    {
+      "method": "GET",
+      "path": "/api/shop/mystery",
+      "raw_path": "/api/shop/mystery",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-mystery-shop-routes.js",
+      "line": 26
+    },
+    {
+      "method": "POST",
+      "path": "/api/shop/mystery/abandon",
+      "raw_path": "/api/shop/mystery/abandon",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-mystery-shop-routes.js",
+      "line": 69
+    },
+    {
+      "method": "POST",
+      "path": "/api/shop/mystery/buy",
+      "raw_path": "/api/shop/mystery/buy",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-mystery-shop-routes.js",
+      "line": 47
+    },
+    {
+      "method": "GET",
+      "path": "/api/shop/pet",
+      "raw_path": "/api/shop/pet",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-pet-shop-routes.js",
+      "line": 38
+    },
+    {
+      "method": "GET",
+      "path": "/api/shop/seed",
+      "raw_path": "/api/shop/seed",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-seed-shop-routes.js",
+      "line": 55
+    },
+    {
+      "method": "GET",
+      "path": "/api/status",
+      "raw_path": "/api/status",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-farm-resource-routes.js",
+      "line": 49
+    },
+    {
+      "method": "GET",
+      "path": "/api/super-admin-announcement",
+      "raw_path": "/api/super-admin-announcement",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-system-routes.js",
+      "line": 75
+    },
+    {
+      "method": "POST",
+      "path": "/api/super-admin-announcement/verify",
+      "raw_path": "/api/super-admin-announcement/verify",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-system-routes.js",
+      "line": 114
+    },
+    {
+      "method": "POST",
+      "path": "/api/super-admin/announcement",
+      "raw_path": "/api/super-admin/announcement",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-system-routes.js",
+      "line": 83
+    },
+    {
+      "method": "GET",
+      "path": "/api/super-admin/anti-resale-config",
+      "raw_path": "/api/super-admin/anti-resale-config",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-super-admin-routes.js",
+      "line": 76
+    },
+    {
+      "method": "POST",
+      "path": "/api/super-admin/anti-resale-config",
+      "raw_path": "/api/super-admin/anti-resale-config",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-super-admin-routes.js",
+      "line": 89
+    },
+    {
+      "method": "POST",
+      "path": "/api/super-admin/check-account-limit",
+      "raw_path": "/api/super-admin/check-account-limit",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-super-admin-routes.js",
+      "line": 113
+    },
+    {
+      "method": "POST",
+      "path": "/api/super-admin/clear-data",
+      "raw_path": "/api/super-admin/clear-data",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-super-admin-routes.js",
+      "line": 54
+    },
+    {
+      "method": "GET",
+      "path": "/api/user-count",
+      "raw_path": "/api/user-count",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-public-info-routes.js",
+      "line": 44
+    },
+    {
+      "method": "POST",
+      "path": "/api/user/change-password",
+      "raw_path": "/api/user/change-password",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-auth-routes.js",
+      "line": 107
+    },
+    {
+      "method": "GET",
+      "path": "/api/user/device-protocol",
+      "raw_path": "/api/user/device-protocol",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-current-user-routes.js",
+      "line": 80
+    },
+    {
+      "method": "POST",
+      "path": "/api/user/device-protocol",
+      "raw_path": "/api/user/device-protocol",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-current-user-routes.js",
+      "line": 65
+    },
+    {
+      "method": "GET",
+      "path": "/api/user/me",
+      "raw_path": "/api/user/me",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-current-user-routes.js",
+      "line": 17
+    },
+    {
+      "method": "GET",
+      "path": "/api/user/wx-login-reminder/config",
+      "raw_path": "/api/user/wx-login-reminder/config",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-wx-login-reminder-routes.js",
+      "line": 141
+    },
+    {
+      "method": "POST",
+      "path": "/api/user/wx-login-reminder/config",
+      "raw_path": "/api/user/wx-login-reminder/config",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-wx-login-reminder-routes.js",
+      "line": 158
+    },
+    {
+      "method": "POST",
+      "path": "/api/user/wx-login-reminder/test",
+      "raw_path": "/api/user/wx-login-reminder/test",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-wx-login-reminder-routes.js",
+      "line": 188
+    },
+    {
+      "method": "GET",
+      "path": "/api/user/wxlogin-config",
+      "raw_path": "/api/user/wxlogin-config",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-current-user-routes.js",
+      "line": 54
+    },
+    {
+      "method": "POST",
+      "path": "/api/user/wxlogin-config",
+      "raw_path": "/api/user/wxlogin-config",
+      "dynamic": false,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-current-user-routes.js",
+      "line": 37
+    },
+    {
+      "method": "POST",
+      "path": "/api/wx-login-help/retry-login",
+      "raw_path": "/api/wx-login-help/retry-login",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-wx-login-reminder-routes.js",
+      "line": 291
+    },
+    {
+      "method": "POST",
+      "path": "/api/wx-login-help/send-qr",
+      "raw_path": "/api/wx-login-help/send-qr",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-wx-login-reminder-routes.js",
+      "line": 244
+    },
+    {
+      "method": "GET",
+      "path": "/api/wx-login-help/status",
+      "raw_path": "/api/wx-login-help/status",
+      "dynamic": false,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-wx-login-reminder-routes.js",
+      "line": 210
+    },
+    {
+      "method": "GET",
+      "path": "/api/wx-login-qr-image/:token",
+      "raw_path": "/api/wx-login-qr-image/:token",
+      "dynamic": true,
+      "auth_hint": false,
+      "source": "core/src/controllers/admin-wx-login-reminder-routes.js",
+      "line": 336
+    },
+    {
+      "method": "POST",
+      "path": ":param/check",
+      "raw_path": "${prefix}/check",
+      "dynamic": true,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-super-admin-routes.js",
+      "line": 45
+    },
+    {
+      "method": "POST",
+      "path": ":param/install",
+      "raw_path": "${prefix}/install",
+      "dynamic": true,
+      "auth_hint": true,
+      "source": "core/src/controllers/admin-super-admin-routes.js",
+      "line": 49
+    }
+  ],
+  "socket": {
+    "events": [
+      {
+        "event": "account-log:new",
+        "server_emits": [
+          "core/src/controllers/admin.js"
+        ],
+        "server_listens": [],
+        "client_listens": [
+          "web/src/stores/status.ts"
+        ]
+      },
+      {
+        "event": "account-logs:snapshot",
+        "server_emits": [
+          "core/src/controllers/admin-account-routes.js"
+        ],
+        "server_listens": [],
+        "client_listens": [
+          "web/src/stores/status.ts"
+        ]
+      },
+      {
+        "event": "close",
+        "server_emits": [],
+        "server_listens": [
+          "core/src/controllers/admin.js"
+        ],
+        "client_listens": []
+      },
+      {
+        "event": "connect",
+        "server_emits": [],
+        "server_listens": [],
+        "client_listens": [
+          "web/src/stores/status.ts"
+        ]
+      },
+      {
+        "event": "connect_error",
+        "server_emits": [],
+        "server_listens": [],
+        "client_listens": [
+          "web/src/stores/status.ts"
+        ]
+      },
+      {
+        "event": "connection",
+        "server_emits": [],
+        "server_listens": [
+          "core/src/controllers/admin.js"
+        ],
+        "client_listens": []
+      },
+      {
+        "event": "disconnect",
+        "server_emits": [],
+        "server_listens": [],
+        "client_listens": [
+          "web/src/stores/status.ts"
+        ]
+      },
+      {
+        "event": "end",
+        "server_emits": [],
+        "server_listens": [
+          "core/src/controllers/admin.js"
+        ],
+        "client_listens": []
+      },
+      {
+        "event": "error",
+        "server_emits": [],
+        "server_listens": [
+          "core/src/controllers/admin.js"
+        ],
+        "client_listens": []
+      },
+      {
+        "event": "log:new",
+        "server_emits": [
+          "core/src/controllers/admin.js"
+        ],
+        "server_listens": [],
+        "client_listens": [
+          "web/src/stores/status.ts"
+        ]
+      },
+      {
+        "event": "logs:snapshot",
+        "server_emits": [
+          "core/src/controllers/admin-account-routes.js"
+        ],
+        "server_listens": [],
+        "client_listens": [
+          "web/src/stores/status.ts"
+        ]
+      },
+      {
+        "event": "ready",
+        "server_emits": [
+          "core/src/controllers/admin.js"
+        ],
+        "server_listens": [],
+        "client_listens": []
+      },
+      {
+        "event": "status:update",
+        "server_emits": [
+          "core/src/controllers/admin.js"
+        ],
+        "server_listens": [],
+        "client_listens": [
+          "web/src/stores/status.ts"
+        ]
+      },
+      {
+        "event": "subscribe",
+        "server_emits": [],
+        "server_listens": [
+          "core/src/controllers/admin.js"
+        ],
+        "client_listens": []
+      },
+      {
+        "event": "subscribed",
+        "server_emits": [
+          "core/src/controllers/admin.js"
+        ],
+        "server_listens": [],
+        "client_listens": []
+      },
+      {
+        "event": "timeout",
+        "server_emits": [],
+        "server_listens": [
+          "core/src/controllers/admin.js"
+        ],
+        "client_listens": []
+      }
+    ]
+  }
+}

@@ -45,8 +45,9 @@
 
 - [x] P0 分析与版本锚点（本仓库）
 - [x] P1-Windows：路线 A 的 Tauri MVP——内嵌 Node 后端 + Vue 面板，已生成 NSIS 安装包
+- [x] P1-契约：`contracts/api-surface.md` 提取 183 个 HTTP 端点与 16 个 Socket.IO 事件
+- [x] P1-B 原型：`bridge/` 已能启动 Rust 引擎并通过 loopback 提供面板、登录、账号/状态/好友/日志接口
 - [ ] P1-macOS / Linux：同形态安装包
-- [ ] P1-契约：`contracts/api-surface.md` 端点与事件清单
 - [ ] P2 业务增量移植（登录稳定性 → 通信预算 → 好友牧场 → 以薯换福 → 售卖细分）
 - [ ] P3 配置/数据可携带与脱敏导出
 - [ ] P4 多平台发版与自动更新
@@ -90,6 +91,19 @@ npm run build
 
 > 注意：安装包运行时包含上游 evolution 的代码。当前上游许可证不明确，**公开分发 Release 前需先取得授权**；个人本地使用请自行评估风险。
 
+## 路线 B 原型
+
+`bridge/` 是路线 B 的最小可运行验证：Rust 引擎 + loopback HTTP/Socket.IO 兼容桥，直接复用 evolution 的 Vue 面板。
+
+```bash
+export BRIDGE_WEB_DIR=/path/to/qq-farm-evolution/web/dist
+export FARM_DATA_DIR=/path/to/bridge-data
+export BRIDGE_PORT=39109
+cd bridge && cargo run
+```
+
+已实测：面板首页、健康检查、Socket.IO 握手、本地登录、账号/日志读取均可用。端点覆盖统计见 [`contracts/BRIDGE_MAPPING.md`](contracts/BRIDGE_MAPPING.md)，运行细节见 [`bridge/README.md`](bridge/README.md)。
+
 上游版本锚点记录在 [`config/upstreams.json`](config/upstreams.json)。本仓库已配置每周自动巡检，上游更新会自动开 Issue 提醒。
 
 ## 风险与边界
@@ -111,7 +125,10 @@ npm run build
 │   ├── scripts/prepare-runtime.mjs
 │   ├── src-tauri/src/main.rs
 │   └── ui/                    # 启动期占位页，实际面板由后端提供
-├── vendor/evolution           # 上游 submodule（不计入仓库体积）
+├── bridge/                    # 路线 B：Rust 引擎 + loopback 兼容桥原型
+├── vendor/evolution           # 业务基准 submodule
+├── vendor/rust                # Rust 底座 submodule
+├── contracts/                 # API 契约与兼容桥映射
 ├── .github/workflows/         # 每周巡检
 └── docs/
     ├── ANALYSIS.md            # 深度分析：定位差距、为什么不能直接覆盖

@@ -1,0 +1,20 @@
+[package]
+name = "qq-farm-bridge"
+version = "0.1.0"
+edition = "2021"
+description = "方案 B 原型：Rust 引擎 + loopback HTTP/Socket.IO 兼容桥"
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+qq-farm-app = { path = "../vendor/rust/crates/qq-farm-app" }
+qq-farm-core = { path = "../vendor/rust/crates/qq-farm-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+socketioxide = "0.18"
+tokio = { version = "1", features = ["full"] }
+tower = "0.5"
+tower-http = { version = "0.7", features = ["fs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+uuid = { version = "1", features = ["v4"] }
