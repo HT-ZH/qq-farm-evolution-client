@@ -73,6 +73,17 @@ npm run build
 
 产物：`desktop/src-tauri/target/release/bundle/nsis/QQ Farm Evolution Client_0.1.0_x64-setup.exe`。
 
+## 管理员登录
+
+上游**没有默认管理员或默认密码**。桌面壳会在首次启动时自动生成：
+
+- 用户名：`farm_admin`
+- 密码：随机强密码（36 位，含大小写字母、数字和符号）
+- 保存位置：`%APPDATA%\com.htzh.qqfarm.evolution.client\admin-credentials.txt`，首次启动界面左下角也会提示该路径
+- 在面板里修改密码后，凭据文件不会自动同步，请以新密码为准
+
+已用全新数据目录实测：`/api/health` 返回 200，`POST /api/login` 返回 `ok: true` 且角色为 `admin`。
+
 构建脚本会：复制锁定的上游源码 → 将管理面板监听改为 `127.0.0.1` → 构建 Vue 面板并裁剪开发依赖 → 下载 Node 22.23.4 → 生成扁平化生产依赖 → 交给 Tauri 打包。应用启动时会随机选一个空闲回环端口，数据写在 OS 应用数据目录，退出时结束 Node 子进程。
 
 前置条件：Windows 10/11 x64、WebView2；构建机需 Node 20+、Rust 1.77+。本机已用 Rust 1.100.1 / Node 22 实测通过，安装包约 67.5 MiB。

@@ -29,7 +29,7 @@
 2. [x] 路线 A 验证：Tauri 壳 + Node sidecar 启动 evolution `core`，管理面板只监听 `127.0.0.1` 的随机空闲端口；已验证 `/api/health` 返回 200、面板首页可访问、退出时回收子进程、数据落在 OS 应用数据目录。
 3. [ ] 路线 B 契约：从 `vendor/evolution/core/src` 提取 HTTP 路由与 Socket.IO 事件清单，形成 `contracts/api-surface.md`；标注哪些需要兼容层映射到 `qq-farm-app`。
 4. [ ] macOS / Linux 打包：Tauri 的 DMG、`AppImage` / `deb`，补齐 Rust 版上游未覆盖的平台。
-5. [x] 数据目录约定：统一用 `FARM_DATA_DIR`；导出/导入脱敏留到 P3。
+5. [x] 数据目录约定：统一用 `FARM_DATA_DIR`；首启自动生成 `farm_admin` 随机强密码并写入应用数据目录，导出/导入脱敏留到 P3。
 
 已产出：`desktop/src-tauri/target/release/bundle/nsis/QQ Farm Evolution Client_0.1.0_x64-setup.exe`（67.5 MiB，未提交到 Git）。
 
