@@ -105,14 +105,14 @@ jobs:
           ARCH_LABEL: ${{ matrix.artifact }}
         run: |
           mkdir -p dist
-          for f in "desktop/src-tauri/target/$TAURI_TARGET/release/bundle/dmg/"*; do
+          DMG_DIR="desktop/src-tauri/target/$TAURI_TARGET/release/bundle/dmg"
+          for f in "$DMG_DIR"/*.dmg; do
             [ -f "$f" ] || continue
-            base=$(basename "$f")
-            case "$base" in
-              *.sig) continue ;;
-              *.dmg) cp "$f" "dist/${base%.dmg}-${ARCH_LABEL}.dmg"
-                     [ -f "$f.sig" ] && cp "$f.sig" "dist/${base%.dmg}-${ARCH_LABEL}.dmg.sig" ;;
-            esac
+            base=$(basename "$f" .dmg)
+            cp "$f" "dist/${base}-${ARCH_LABEL}.dmg"
+            if [ -f "$f.sig" ]; then
+              cp "$f.sig" "dist/${base}-${ARCH_LABEL}.dmg.sig"
+            fi
           done
 
       - name: Collect artifacts (Linux)
@@ -143,6 +143,15 @@ jobs:
           path: .artifacts
           pattern: installers-*
 
+      - name: Normalize artifact layout
+        shell: bash
+        run: |
+          for a in windows-x64 macos-arm64 macos-x64 linux-x64; do
+            mkdir -p "flat/$a"
+            find ".artifacts/installers-$a" -maxdepth 1 -type f -exec cp {} "flat/$a/" \; 2>/dev/null || true
+          done
+          find flat -maxdepth 2 -type f | sort
+
       - name: Generate latest.json
         id: manifest
         shell: bash
@@ -154,7 +163,7 @@ jobs:
             --version "${VERSION#v}" \
             --repo "${GITHUB_REPOSITORY}" \
             --tag "$TAG" \
-            --artifacts-dir .artifacts \
+            --artifacts-dir flat \
             --output dist/latest.json \
             --notes "自动更新测试版本"
           echo "version=${VERSION#v}" >> "$GITHUB_OUTPUT"
