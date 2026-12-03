@@ -1,0 +1,15 @@
+{
+  "name": "qq-farm-evolution-client-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tauri 桌面壳：内嵌 Node 后端与 Web 面板",
+  "scripts": {
+    "prepare:runtime": "node scripts/prepare-runtime.mjs --dev",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "icons": "python scripts/generate-icons.py"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

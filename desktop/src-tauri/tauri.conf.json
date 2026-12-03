@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "QQ Farm Evolution Client",
+  "version": "0.1.0",
+  "identifier": "com.htzh.qqfarm.evolution.client",
+  "build": {
+    "beforeDevCommand": "node scripts/prepare-runtime.mjs --dev",
+    "beforeBuildCommand": "node scripts/prepare-runtime.mjs --release",
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "QQ Farm Evolution Client",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 900,
+        "minHeight": 600,
+        "resizable": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "resources": {
+      "resources-v3/": ""
+    },
+    "icon": ["icons/icon.ico", "icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png"]
+  }
+}

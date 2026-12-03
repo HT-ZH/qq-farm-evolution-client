@@ -1,0 +1,3 @@
+[submodule "vendor/evolution"]
+	path = vendor/evolution
+	url = https://github.com/Xb-Fishing/qq-farm-evolution.git

@@ -17,25 +17,28 @@
 
 完成标准：任何人在新机器上 clone 后，能一眼看懂“基准是谁、底座是谁、差多少、下一步做什么”。
 
-## P1｜客户端骨架 + API 契约
+## P1｜客户端骨架 + API 契约（Windows 已完成，其余进行中）
 
 目标：拿到一个能在 Windows/macOS/Linux 上启动的最小桌面壳，并确定 Web 面板如何接进来。
 
 任务：
 
-1. 建立 `vendor/` 作为上游引用目录，用 submodule 指向：
+1. [x] 建立 `vendor/` 作为上游引用目录，用 submodule 指向：
    - `vendor/evolution` → `Xb-Fishing/qq-farm-evolution@6ed8b1d`
-   - `vendor/rust` → `it00021hot/qq-farm-rust@f41d70a`
-2. 路线 A 验证：Tauri 壳 + Node sidecar 启动 evolution `core`，前端指向 `http://127.0.0.1:3007`；确认托盘、退出、端口冲突、数据目录。
-3. 路线 B 契约：从 `vendor/evolution/core/src` 提取 HTTP 路由与 Socket.IO 事件清单，形成 `contracts/api-surface.md`；标注哪些需要兼容层映射到 `qq-farm-app`。
-4. Linux 打包目标：Tauri 的 `AppImage` / `deb`，补齐 Rust 版上游未覆盖的平台。
-5. 数据目录约定：统一用 `FARM_DATA_DIR`；导出/导入时做字段脱敏。
+   - `vendor/rust` → `it00021hot/qq-farm-rust@f41d70a`（待添加，路线 B 再引入）
+2. [x] 路线 A 验证：Tauri 壳 + Node sidecar 启动 evolution `core`，管理面板只监听 `127.0.0.1` 的随机空闲端口；已验证 `/api/health` 返回 200、面板首页可访问、退出时回收子进程、数据落在 OS 应用数据目录。
+3. [ ] 路线 B 契约：从 `vendor/evolution/core/src` 提取 HTTP 路由与 Socket.IO 事件清单，形成 `contracts/api-surface.md`；标注哪些需要兼容层映射到 `qq-farm-app`。
+4. [ ] macOS / Linux 打包：Tauri 的 DMG、`AppImage` / `deb`，补齐 Rust 版上游未覆盖的平台。
+5. [x] 数据目录约定：统一用 `FARM_DATA_DIR`；导出/导入脱敏留到 P3。
+
+已产出：`desktop/src-tauri/target/release/bundle/nsis/QQ Farm Evolution Client_0.1.0_x64-setup.exe`（67.5 MiB，未提交到 Git）。
 
 完成标准：
 
-- 三平台各产出一个可安装/可运行的 MVP；
-- `contracts/api-surface.md` 覆盖面板实际调用的端点与事件；
-- 不修改上游源码即可启动。
+- [x] Windows 产出一个可安装/可运行的 MVP；
+- [ ] 三平台各产出一个可安装/可运行的 MVP；
+- [ ] `contracts/api-surface.md` 覆盖面板实际调用的端点与事件；
+- [x] 不修改上游工作树即可启动（构建期在临时目录 patch 监听地址）。
 
 ## P2｜业务增量移植
 
@@ -123,6 +126,6 @@
 
 ## 当前阻塞项
 
-1. **授权口径**：两个上游都缺少明确开源许可证；在澄清前只做分析与适配层，不复制源码、不发布包含上游代码的二进制。
+1. **授权口径**：两个上游都缺少明确开源许可证；在澄清前仓库只提交分析与适配层，不提交上游源码或安装包。路线 A 的本地安装包会在运行时包含上游 evolution 代码，公开发布 Release 前必须先取得授权。
 2. **账号实机验证**：Rust 上游 L1–L8 仍未勾选，本项目的增量必须在真实账号上验证，无法仅靠单测替代。
 3. **路线选择**：A/B/C 的取舍需要确认“优先快速可用”还是“优先长期单一实现”。当前按 A→B 渐进推进。

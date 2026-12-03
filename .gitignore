@@ -11,8 +11,11 @@ dist/
 .env.*
 !.env.example
 
-# 上游引用目录（由 submodule / 构建脚本拉取）
-vendor/
+# 上游源码由 git submodule 引用（vendor/evolution），不复制到本仓库
+# 构建期临时文件
+.tmp/
+desktop/src-tauri/resources/
+desktop/src-tauri/resources-*/
 
 # 编辑器与系统文件
 .DS_Store

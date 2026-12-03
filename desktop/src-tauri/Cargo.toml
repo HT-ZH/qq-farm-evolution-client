@@ -1,0 +1,20 @@
+[package]
+name = "qq-farm-evolution-client"
+version = "0.1.0"
+description = "QQ Farm Evolution desktop client"
+authors = ["HT-ZH"]
+edition = "2021"
+rust-version = "1.75"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

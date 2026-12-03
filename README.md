@@ -44,7 +44,9 @@
 ## 当前进度
 
 - [x] P0 分析与版本锚点（本仓库）
-- [ ] P1 客户端骨架与 API 契约梳理
+- [x] P1-Windows：路线 A 的 Tauri MVP——内嵌 Node 后端 + Vue 面板，已生成 NSIS 安装包
+- [ ] P1-macOS / Linux：同形态安装包
+- [ ] P1-契约：`contracts/api-surface.md` 端点与事件清单
 - [ ] P2 业务增量移植（登录稳定性 → 通信预算 → 好友牧场 → 以薯换福 → 售卖细分）
 - [ ] P3 配置/数据可携带与脱敏导出
 - [ ] P4 多平台发版与自动更新
@@ -59,7 +61,23 @@ cd qq-farm-evolution-client
 
 # 检查两个上游是否已前进（有漂移时退出码 10）
 bash scripts/sync-check.sh
+
+# 拉取业务基准（锁定在 6ed8b1d）
+git submodule update --init --recursive
+
+# 构建 Windows 安装包
+cd desktop
+npm install
+npm run build
 ```
+
+产物：`desktop/src-tauri/target/release/bundle/nsis/QQ Farm Evolution Client_0.1.0_x64-setup.exe`。
+
+构建脚本会：复制锁定的上游源码 → 将管理面板监听改为 `127.0.0.1` → 构建 Vue 面板并裁剪开发依赖 → 下载 Node 22.23.4 → 生成扁平化生产依赖 → 交给 Tauri 打包。应用启动时会随机选一个空闲回环端口，数据写在 OS 应用数据目录，退出时结束 Node 子进程。
+
+前置条件：Windows 10/11 x64、WebView2；构建机需 Node 20+、Rust 1.77+。本机已用 Rust 1.100.1 / Node 22 实测通过，安装包约 67.5 MiB。
+
+> 注意：安装包运行时包含上游 evolution 的代码。当前上游许可证不明确，**公开分发 Release 前需先取得授权**；个人本地使用请自行评估风险。
 
 上游版本锚点记录在 [`config/upstreams.json`](config/upstreams.json)。本仓库已配置每周自动巡检，上游更新会自动开 Issue 提醒。
 
@@ -78,6 +96,11 @@ bash scripts/sync-check.sh
 ├── NOTICE.md                  # 来源与许可证声明
 ├── config/upstreams.json      # 上游版本锚点
 ├── scripts/sync-check.sh      # 上游漂移检查
+├── desktop/                   # 路线 A：Tauri + Node sidecar
+│   ├── scripts/prepare-runtime.mjs
+│   ├── src-tauri/src/main.rs
+│   └── ui/                    # 启动期占位页，实际面板由后端提供
+├── vendor/evolution           # 上游 submodule（不计入仓库体积）
 ├── .github/workflows/         # 每周巡检
 └── docs/
     ├── ANALYSIS.md            # 深度分析：定位差距、为什么不能直接覆盖
