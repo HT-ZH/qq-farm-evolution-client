@@ -95,7 +95,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist
-          cp desktop/src-tauri/target/release/bundle/nsis/* dist/
+          find desktop/src-tauri/target/release/bundle/nsis -maxdepth 1 -type f -exec cp {} dist/ \;
 
       - name: Collect artifacts (macOS)
         if: runner.os == 'macOS'
@@ -106,9 +106,13 @@ jobs:
         run: |
           mkdir -p dist
           for f in "desktop/src-tauri/target/$TAURI_TARGET/release/bundle/dmg/"*; do
+            [ -f "$f" ] || continue
             base=$(basename "$f")
-            cp "$f" "dist/${base%.dmg}-${ARCH_LABEL}.dmg"
-            [ -f "$f.sig" ] && cp "$f.sig" "dist/${base%.dmg}-${ARCH_LABEL}.dmg.sig"
+            case "$base" in
+              *.sig) continue ;;
+              *.dmg) cp "$f" "dist/${base%.dmg}-${ARCH_LABEL}.dmg"
+                     [ -f "$f.sig" ] && cp "$f.sig" "dist/${base%.dmg}-${ARCH_LABEL}.dmg.sig" ;;
+            esac
           done
 
       - name: Collect artifacts (Linux)
@@ -116,8 +120,8 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist
-          cp desktop/src-tauri/target/release/bundle/deb/* dist/
-          cp desktop/src-tauri/target/release/bundle/appimage/* dist/
+          find desktop/src-tauri/target/release/bundle/deb -maxdepth 1 -type f -exec cp {} dist/ \;
+          find desktop/src-tauri/target/release/bundle/appimage -maxdepth 1 -type f -exec cp {} dist/ \;
 
       - uses: actions/upload-artifact@v4
         with:
