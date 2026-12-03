@@ -47,7 +47,8 @@
 - [x] P1-Windows：路线 A 的 Tauri MVP——内嵌 Node 后端 + Vue 面板，已生成 NSIS 安装包
 - [x] P1-契约：`contracts/api-surface.md` 提取 183 个 HTTP 端点与 16 个 Socket.IO 事件
 - [x] P1-B 原型：`bridge/` 已能启动 Rust 引擎并通过 loopback 提供面板、登录、账号/状态/好友/日志接口
-- [x] P1-macOS / Linux：CI 三平台全部构建成功，产出 macOS DMG、Linux deb + AppImage（见 `installers/`，未提交 Git）
+- [x] P1-全平台：Windows NSIS、macOS arm64/x64 DMG、Linux deb + AppImage 全部构建成功
+- [x] P1-自动更新：Tauri updater 签名、latest.json 生成、受控 Release 流程就绪（CI 全绿，Release 默认关闭）
 - [ ] P2 业务增量移植（登录稳定性 → 通信预算 → 好友牧场 → 以薯换福 → 售卖细分）
 - [ ] P3 配置/数据可携带与脱敏导出
 - [ ] P4 多平台发版与自动更新
@@ -109,6 +110,10 @@ Tauri updater 已集成：启动时调用 `check_update` 检查 GitHub Releases 
 - **受控发布**：`release` job 默认关闭。只有手动触发 workflow 并勾选 `publish_release` 才创建公开 Release。这是为了避免在上游授权未明确前公开发布含上游代码的二进制。
 
 若要用自己的分发渠道，改 `tauri.conf.json` 的 `plugins.updater.endpoints`，并用同一密钥重新签名即可。
+
+macOS 的更新包是 `.app.tar.gz`（带架构后缀），DMG 仅供首次安装；Linux 更新包是 AppImage，deb 仅供首次安装。这是 Tauri 的限制：只有 app/appimage/deb/nsis 等 target 会生成 updater 签名，DMG 不会。
+
+2026-12-04 已用 CI run `47202248874` 验证：四个构建 job + manifest job 全部成功，`latest.json` 包含四平台有效签名，release job 按预期跳过。
 
 前置条件：对应 OS 的 WebView2 / WebKitGTK；构建机需 Node 20+、Rust 1.77+。本机已用 Rust 1.100.1 / Node 22 实测 Windows 安装包约 67.5 MiB。
 
