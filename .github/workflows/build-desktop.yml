@@ -116,7 +116,13 @@ jobs:
             "desktop/src-tauri/target/$TAURI_TARGET/release/bundle/app" \
             "desktop/src-tauri/target/$TAURI_TARGET/release/bundle/macos"; do
             if [ -d "$APP_DIR" ]; then
-              find "$APP_DIR" -maxdepth 1 -type f -exec cp {} dist/ \; 2>/dev/null || true
+              for f in "$APP_DIR"/*.app.tar.gz; do
+                [ -f "$f" ] || continue
+                base=$(basename "$f" .app.tar.gz)
+                target="dist/${base}-${ARCH_LABEL}.app.tar.gz"
+                cp "$f" "$target"
+                if [ -f "$f.sig" ]; then cp "$f.sig" "${target}.sig"; fi
+              done
             fi
           done
 
